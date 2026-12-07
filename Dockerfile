@@ -8,4 +8,4 @@ RUN touch src/main.rs && cargo build --release
 
 FROM scratch
 COPY --from=builder /build/target/release/tfa-co2ntrol-prometheus /tfa-co2ntrol-prometheus
-ENTRYPOINT ["/tfa-co2ntrol-prometheus"]
+ENTRYPOINT ["/tfa-co2ntrol-prometheus", "--listen", "0.0.0.0:9185"]
